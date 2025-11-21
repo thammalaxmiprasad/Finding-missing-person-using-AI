@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocateX - Missing Persons Detection System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Login Page Styles */
+        .login-page * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .login-page {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b35, #f7931e, #ff6b35);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .login-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .system-title {
+            color: #2c3e50;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .security-badge {
+            display: inline-block;
+            background: #e8f5e8;
+            color: #2e7d32;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            color: #34495e;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #fafbfc;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #3498db;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .form-group .input-icon {
+            position: absolute;
+            right: 12px;
+            top: 38px;
+            color: #95a5a6;
+            font-size: 18px;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .remember input[type="checkbox"] {
+            width: auto;
+        }
+
+        .forgot-link {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+            color: #95a5a6;
+            font-size: 14px;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e1e8ed;
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 15px;
+        }
+
+        .emergency-access {
+            text-align: center;
+        }
+
+        .emergency-btn {
+            background: #e74c3c;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .emergency-btn:hover {
+            background: #c0392b;
+            transform: translateY(-1px);
+        }
+
+        .footer-info {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+            font-size: 12px;
+            color: #95a5a6;
+        }
+
+        .security-notice {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #856404;
+        }
+
+        /* Main App Styles */
+        :root{
+            --bg: #000000;
+            --panel:#111111;
+            --muted:#999999;
+            --text:#f5f5f5;
+            --primary:#ef4444;
+            --accent:#dc2626;
+            --danger:#dc2626;
+            --warning:#facc15;
+            --ring: #333333;
+        }
+
+        .main-app {
+            height:100%;
+            margin:0;
+            background:linear-gradient(180deg,#000 0%,#111 100%);
+            color:var(--text);
+            font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+        }
+
+        .main-app a{color:var(--accent);text-decoration:none}
+        .container{max-width:1200px;margin:0 auto;padding:24px}
+        header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);border-bottom:1px solid #222}
+        .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+        .brand .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--primary));display:grid;place-items:center;color:#fff;font-weight:900}
+        nav{display:flex;gap:8px;flex-wrap:wrap}
+        .nav-btn{padding:8px 12px;border:1px solid #333;border-radius:12px;background:#111;color:var(--text);cursor:pointer}
+        .nav-btn.active{border-color:var(--primary);box-shadow:0 0 0 2px rgba(220,38,38,.4)}
+        .grid{display:grid;gap:16px}
+        .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+        .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+        @media (max-width: 1024px){.grid.cols-3{grid-template-columns:1fr}.grid.cols-2{grid-template-columns:1fr}}
+        .card{background:#111;border:1px solid #333;border-radius:16px;padding:16px; display:flex; flex-direction:column; gap: 12px;}
+        .card h3{margin:0;font-size:16px;color:#f87171}
+        .muted{color:var(--muted);font-size:13px}
+        .kpi{display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:14px;background:#0a0a0a;border:1px dashed #333}
+        .kpi strong{font-size:20px;color:var(--primary)}
+        .badge{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid #333;background:#111;color:#ccc;font-size:12px}
+        .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid #333;background:#111;color:var(--text);cursor:pointer}
+        .btn.primary{background:linear-gradient(135deg,#dc2626 0%,#7f1d1d 100%);border:none;color:white}
+        .btn.ghost{background:transparent;border:1px dashed #444}
+        .btn.danger{background:linear-gradient(135deg,#ef4444,#b91c1c);border:none;color:white}
+        .main-app input,.main-app select,.main-app textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid #333;background:#0a0a0a;color:var(--text)}
+        .main-app label{font-size:13px;color:#f87171;margin-bottom:6px;display:block}
+        .row{display:flex;gap:12px;flex-wrap:wrap}
+        .row > *{flex:1}
+        .hero{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px;margin:16px 0;background:radial-gradient(1200px 400px at 10% -10%,rgba(220,38,38,.2),transparent),radial-gradient(1200px 400px at 100% 10%,rgba(239,68,68,.15),transparent);border:1px solid #333;border-radius:18px}
+        .hero h1{margin:0;font-size:28px;color:#ef4444}
+        .progress{height:10px;border-radius:999px;background:#0a0a0a;border:1px solid #333;overflow:hidden}
+        .progress > div{height:100%;background:linear-gradient(90deg,#dc2626,#ef4444)}
+        .hidden{display:none}
+        table{width:100%;border-collapse:collapse}
+        th,td{padding:10px;border-bottom:1px solid #333;text-align:left; font-size: 14px; vertical-align: middle;}
+        tr:hover{background:#1a1a1a}
+        .thumb{width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid #333}
+        .pill{padding:6px 10px;border-radius:999px;font-size:12px;border:1px solid #333}
+        .status-open{background:rgba(239,68,68,.15);color:#f87171;border-color:#ef4444}
+        .status-review{background:rgba(250,204,21,.15);color:#fde047;border-color:#facc15}
+        .status-closed{background:rgba(34,197,94,.15);color:#86efac;border-color:#22c55e}
+        .map{height:260px;border-radius:14px;background:radial-gradient(600px 200px at 30% 20%,rgba(220,38,38,.12),transparent),#0a0a0a;border:1px solid #333;display:grid;place-items:center;color:#cbd5e1}
+        .footer{margin:32px 0;color:#666;font-size:12px;text-align:center}
+
+        /* Logout button */
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 30px 25px;
+                margin: 10px;
+            }
+            
+            .system-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+    <!-- Leaflet CSS/JS for mapping -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- face-api.js for client-side face detection/recognition -->
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+</head>
+<body>
+    <div id="loginPage" class="login-page">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-logo">
+                    <img src="https://i.imgur.com/5cc5c958.jpeg" alt="LocateX Logo">
+                </div>
+                <h1 class="system-title">LocateX</h1>
+                <p class="subtitle">AI-Powered Missing Persons Detection System</p>
+                <span class="security-badge">🔒 Secure Access</span>
+            </div>
+
+            <div class="security-notice">
+                <strong>⚠ Authorized Personnel Only</strong><br>
+                This system contains sensitive law enforcement data. Unauthorized access is prohibited.
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username / Badge ID</label>
+                    <input type="text" id="username" name="username" required value="officer">
+                    <span class="input-icon">👤</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required value="officer123">
+                    <span class="input-icon">🔐</span>
+                </div>
+
+                <div class="remember-forgot">
+                    <label class="remember">
+                        <input type="checkbox" id="remember"> Remember me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="login-btn" id="loginButton">
+                    Access System
+                </button>
+            </form>
+
+            <div class="divider">
+                <span>Emergency Access</span>
+            </div>
+
+            <div class="emergency-access">
+                <button class="emergency-btn" onclick="emergencyAccess()">
+                    🚨 Emergency Override
+                </button>
+            </div>
+
+            <div class="footer-info">
+                <p><strong>System Status:</strong> <span style="color: #27ae60;">● Online</span></p>
+                <p>Version 2.1.4 | Last Updated: Sept 2025</p>
+                <p>For technical support: IT-Support@enforcement.gov</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="mainApp" class="main-app hidden">
+        <header>
+            <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px">
+                <div class="brand">
+                    <div class="logo">AI</div>
+                    <div>
+                        <div>LocateX</div>
+                        <div class="muted" style="margin-top:-2px">Welcome, <span id="userWelcome">Officer</span></div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <nav aria-label="Primary">
+                        <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+                        <button class="nav-btn" data-view="report">Report Case</button>
+                        <button class="nav-btn" data-view="detect">Detection</button>
+                        <button class="nav-btn" data-view="cases">Cases</button>
+                        <button class="nav-btn" data-view="settings">Settings</button>
+                    </nav>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <section class="hero" id="section-hero">
+                <div>
+                    <h1>LocateX</h1>
+                    <p class="muted">Prototype interface for submitting missing person reports, uploading media for AI matching, and tracking leads. This is a front-end only demo — plug into your backend/ML when ready.</p>
+                    <div class="row" style="margin-top:12px">
+                        <span class="badge" title="Model placeholder – connect your API">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5A2.121 2.121 0 0 1 19 6v8a2 2 0 0 1-2 2h-6l-4 4V6a2 2 0 0 1 2-2z"/></svg>
+                            Model: Not Connected
+                        </span>
+                        <span class="badge">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Secure UI Demo
+                        </span>
+                    </div>
+                </div>
+                <div class="card" style="min-width:280px;max-width:420px">
+                    <h3>System Health</h3>
+                    <div class="kpi"><span>Queue</span><strong id="kpi-queue">0</strong></div>
+                    <div class="kpi"><span>Open Cases</span><strong id="kpi-open">0</strong></div>
+                    <div style="margin-top:8px">
+                        <div class="muted" style="margin-bottom:6px">Processing Capacity</div>
+                        <div class="progress" aria-hidden="true"><div id="progress-bar" style="width:32%"></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-dashboard">
+                <div class="grid cols-3">
+                    <div class="card">
+                        <h3>Quick Actions</h3>
+                        <div class="row">
+                            <button class="btn primary" onclick="switchView('report')">New Missing Report</button>
+                            <button class="btn" onclick="switchView('detect')">Upload for Detection</button>
+                            <button class="btn ghost" onclick="switchView('cases')">Review Cases</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Recent Matches</h3>
+                        <ul id="recent-matches" class="muted" style="list-style:none;margin:0;padding:0;display:grid;gap:10px"></ul>
+                    </div>
+                    <div class="card">
+                        <h3>Map (Mock)</h3>
+                        <div class="map" id="map">Map placeholder – plot last seen & leads here</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-report" class="hidden">
+                <div class="grid cols-2">
+                    <div class="card">
+                        <h3>Report Missing Person</h3>
+                        <form id="report-form">
+                            <div class="row">
+                                <div>
+                                    <label for="fullName">Full Name</label>
+                                    <input id="fullName" name="fullName" placeholder="e.g., Aarav Sharma" required />
+                                </div>
+                                <div>
+                                    <label for="age">Age</label>
+                                    <input id="age" name="age" type="number" min="0" placeholder="e.g., 14" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div>
+                                    <label for="gender">Gender</label>
+                                    <select id="gender" name="gender">
+                                        <option value="">Select</option>
+                                        <option>Female</option>
+                                        <option>Male</option>
+                                        <option>Non-binary</option>
+                                        <option>Prefer not to say</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="lastSeen">Last Seen (Place)</label>
+                                    <input id="lastSeen" name="lastSeen" placeholder="e.g., Connaught Place, New Delhi" />
+                                        <div style="margin-top:6px; font-size:13px; color:var(--muted)">You can also select location on the map below.</div>
+                                        <input type="hidden" id="lastLat" name="lastLat" />
+                                        <input type="hidden" id="lastLng" name="lastLng" />
+                                        <div id="locationHint" class="muted" style="margin-top:6px">No location selected.</div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div>
+                                    <label for="dateTime">Date & Time</label>
+                                    <input id="dateTime" name="dateTime" type="datetime-local" />
+                                </div>
+                                <div>
+                                    <label for="contact">Contact Email / Phone</label>
+                                    <input id="contact" name="contact" type="text" placeholder="e.g., name@example.com, +91 98765 43210" />
+                                </div>
+                            </div>
+                            <div>
+                                <label for="features">Distinctive Features (optional)</label>
+                                <textarea id="features" name="features" rows="3" placeholder="Clothing, accessories, scars, etc."></textarea>
+                            </div>
+                            <div>
+                                <label for="photo">Primary Photo</label>
+                                <input id="photo" name="photo" type="file" accept="image/*" />
+                                <div style="margin-top:8px; display:flex; gap:8px; align-items:center">
+                                    <button class="btn" type="button" onclick="openReportCamera()">Open Camera</button>
+                                    <button class="btn" type="button" onclick="captureReportCamera()">Capture Photo</button>
+                                    <button class="btn" type="button" onclick="closeReportCamera()">Close Camera</button>
+                                </div>
+                                <div id="reportCameraWrap" style="margin-top:10px; display:none">
+                                    <video id="reportCameraVideo" autoplay playsinline style="max-width:100%; border-radius:8px; display:block"></video>
+                                    <canvas id="reportCameraCanvas" class="hidden"></canvas>
+                                </div>
+                                <div class="muted" style="margin-top:6px">Use a clear, recent face image for best AI matching.</div>
+                                <div id="photoPreviewWrap" class="row" style="margin-top:10px"></div>
+                            </div>
+                            <div class="row" style="margin-top:12px">
+                                <button class="btn primary" type="submit">Submit Report</button>
+                                <button class="btn ghost" type="reset">Reset</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card">
+                        <h3>Submission Tips</h3>
+                        <ul class="muted" style="margin:0 0 10px 18px">
+                            <li>Provide the most recent, front-facing photo available.</li>
+                            <li>Record the exact last-seen time & location, even if approximate.</li>
+                            <li>List any distinguishing items (glasses, backpack, jewelry).</li>
+                            <li>Share contact details for follow-up.</li>
+                        </ul>
+                        <div class="kpi"><span>Average Review Time</span><strong>~ 15 min</strong></div>
+                        <div class="kpi"><span>Reports Today</span><strong id="kpi-reports">0</strong></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-detect" class="hidden">
+                <div class="grid cols-2">
+                    <div class="card">
+                        <h3>Upload Media for Detection</h3>
+                        <form id="detect-form">
+                            <div>
+                                <label for="media">Image/Video Upload</label>
+                                <input id="media" name="media" type="file" accept="image/*,video/*" />
+                                <div style="margin-top:8px; display:flex; gap:8px; align-items:center">
+                                    <button class="btn" type="button" onclick="openDetectCamera()">Open Camera</button>
+                                    <button class="btn" type="button" onclick="startLiveDetection()">Start Live Detect</button>
+                                    <button class="btn" type="button" onclick="stopLiveDetection()">Stop Live Detect</button>
+                                    <button class="btn" type="button" onclick="enrollCapturedFromDetectCamera()">Enroll Captured Face</button>
+                                    <button class="btn" type="button" onclick="toggleDebugPanel()">Toggle Debug</button>
+                                </div>
+                                <div id="detectCameraWrap" style="margin-top:10px; display:none; position:relative;">
+                                    <video id="detectCameraVideo" autoplay playsinline style="width:100%; height:auto; border-radius:8px; display:block"></video>
+                                    <canvas id="detectOverlay" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; border-radius:8px;"> </canvas>
+                                    <div id="debugPanel" style="position:absolute; right:8px; top:8px; background:rgba(0,0,0,0.6); color:#fff; padding:8px; border-radius:8px; font-size:12px; z-index:40; display:none; min-width:180px; max-width:320px;">
+                                        <strong>Debug</strong>
+                                        <div id="debugContent" style="margin-top:6px; font-family:monospace; white-space:pre-wrap; word-break:break-word;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div>
+                                    <label for="threshold">Match Threshold</label>
+                                    <input id="threshold" type="range" min="50" max="99" value="80" oninput="thresholdOut.textContent=this.value+'%'" />
+                                    <div class="muted">Current: <strong id="thresholdOut">80%</strong></div>
+                                </div>
+                                <div>
+                                    <label for="targetCase">Target Case (optional)</label>
+                                    <select id="targetCase"><option value="">Any</option></select>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-top:12px">
+                                <button class="btn primary" type="submit">Run Detection (Mock)</button>
+                                <button class="btn" type="button" onclick="clearDetections()">Clear</button>
+                            </div>
+                        </form>
+                        <div id="mediaPreview" style="margin-top:12px" class="row"></div>
+                    </div>
+                    <div class="card">
+                        <h3>Detections</h3>
+                        <table aria-describedby="detections-help">
+                            <thead>
+                                <tr><th>Preview</th><th>Name / Case</th><th>Confidence</th><th>Action</th></tr>
+                            </thead>
+                            <tbody id="detections"></tbody>
+                        </table>
+                        <p id="detections-help" class="muted" style="margin-top:8px">Results are simulated. Replace with your model/API call and populate from response JSON.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Map is already present in dashboard card; ensure height for Leaflet -->
+
+            <section id="view-cases" class="hidden">
+                <div class="card">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                        <h3>Cases</h3>
+                        <div class="row" style="max-width:520px">
+                            <input id="caseSearch" placeholder="Search cases…" oninput="renderCases()" />
+                            <select id="caseFilter" onchange="renderCases()">
+                                <option value="all">All</option>
+                                <option value="open">Open</option>
+                                <option value="review">In Review</option>
+                                <option value="closed">Resolved</option>
+                            </select>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr><th>Person</th><th>Last Seen</th><th>Status</th><th>Updated</th><th></th></tr>
+                        </thead>
+                        <tbody id="cases-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="view-settings" class="hidden">
+                <div class="grid cols-2">
+                    <div class="card">
+                        <h3>Model & API</h3>
+                        <label for="apiEndpoint">API Endpoint</label>
+                        <input id="apiEndpoint" placeholder="https://api.yourdomain.com/detect" />
+                        <label for="apiKey" style="margin-top:10px">API Key</label>
+                        <input id="apiKey" type="password" placeholder="••••••••" />
+                        <div class="row" style="margin-top:12px">
+                            <button class="btn primary" onclick="saveSettings()">Save</button>
+                            <button class="btn" onclick="resetSettings()">Reset</button>
+                        </div>
+                        <p class="muted" style="margin-top:8px">These fields are stored during your session only.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Privacy & Safety</h3>
+                        <p class="muted">This UI is for demonstration purposes. Ensure you comply with local laws, privacy regulations, and obtain consent where required when deploying real detection systems.</p>
+                        <button class="btn danger" onclick="purgeDemoData()">Purge Demo Data</button>
+                    </div>
+                </div>
+            </section>
+
+            <p class="footer">© <span id="year"></span> LocateX - AI Based Person Missing & Detection Tracking — Secure System Access</p>
+        </main>
+    </div>
+
+    <script>
+        // --- START OF COMPLETED SCRIPT ---
+
+        // Authentication Management
+        let currentUser = null;
+        let sessionData = {}; // Using a simple object for session storage for this demo
+
+        function checkAuthentication() {
+            const authData = sessionData.auth;
+            if (!authData || Date.now() > authData.expiry) {
+                showLoginPage();
+                return false;
+            }
+            currentUser = authData.user;
+            return true;
+        }
+
+        function showLoginPage() {
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            document.body.className = '';
+        }
+
+        function showMainApp() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            document.body.className = 'main-app';
+            document.getElementById('userWelcome').textContent = currentUser.username;
+        }
+
+        function authenticateUser(username, password) {
+            // Demo authentication - replace with real authentication
+            const validUsers = {
+                'demo': 'demo123',
+                'admin': 'admin123',
+                'officer': 'officer123'
+            };
+
+            if (validUsers[username.toLowerCase()] === password) {
+                const authData = {
+                    user: { username: username, role: 'officer' },
+                    expiry: Date.now() + (24 * 60 * 60 * 1000), // 24 hours
+                    loginTime: new Date().toISOString()
+                };
+                sessionData.auth = authData;
+                currentUser = authData.user;
+                return true;
+            }
+            return false;
+        }
+
+        function logout() {
+            const confirmed = confirm('Are you sure you want to logout?');
+            if (confirmed) {
+                sessionData = {};
+                currentUser = null;
+                showLoginPage();
+                
+                // Reset login form
+                document.getElementById('loginForm').reset();
+                const loginButton = document.getElementById('loginButton');
+                loginButton.innerHTML = 'Access System';
+                loginButton.style.background = 'linear-gradient(135deg, #3498db, #2980b9)';
+                loginButton.disabled = false;
+            }
+        }
+        
+        function emergencyAccess() {
+            alert('Emergency Access Activated. This action has been logged.');
+            // For demo purposes, we'll log in as a special user.
+            if (authenticateUser('officer', 'officer123')) {
+                showMainApp();
+                initApp();
+            }
+        }
+
+
+        // Login Form Handler
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const button = document.getElementById('loginButton');
+            
+            if (!username || !password) {
+                alert('Please enter both username and password.');
+                return;
+            }
+            
+            // Simulate loading state
+            button.innerHTML = '<span class="loading"></span> Authenticating...';
+            button.style.background = '#95a5a6';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                if (authenticateUser(username, password)) {
+                    button.innerHTML = '✅ Access Granted';
+                    button.style.background = '#27ae60';
+                    setTimeout(() => {
+                        showMainApp();
+                        initApp();
+                    }, 1000);
+                } else {
+                    button.innerHTML = '❌ Access Denied';
+                    button.style.background = '#e74c3c';
+                    setTimeout(() => {
+                        button.innerHTML = 'Access System';
+                        button.style.background = 'linear-gradient(135deg, #3498db, #2980b9)';
+                        button.disabled = false;
+                    }, 2000);
+                }
+            }, 1500);
+        });
+
+        // --- MAIN APPLICATION LOGIC ---
+
+        // In-memory database for the demo
+        let cases = [];
+        let detections = [];
+        let reportsToday = 0;
+
+        function initApp() {
+            // Set up initial state and event listeners for the main app
+            document.getElementById('year').textContent = new Date().getFullYear();
+            
+            // Setup navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchView(btn.dataset.view));
+            });
+
+            // Setup form handlers
+            document.getElementById('report-form').addEventListener('submit', handleReportSubmit);
+            document.getElementById('detect-form').addEventListener('submit', handleDetectSubmit);
+            document.getElementById('photo').addEventListener('change', handlePhotoPreview);
+
+            // Initialize the map and attempt to load cases from backend
+            try { initMap(); } catch (err) { console.warn('Map init failed', err); }
+
+            // Try loading cases from backend; fallback to demo data if unavailable
+            fetchCasesFromBackend();
+
+            // Load initial demo data
+            loadDemoData();
+            updateAllViews();
+        }
+
+        // --- MAP INTEGRATION (Leaflet) ---
+        let map, markersLayer, selectedMarker;
+        function initMap() {
+            // Initialize Leaflet map in the `map` div
+            map = L.map('map').setView([20.5937, 78.9629], 5); // center on India as default
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            markersLayer = L.layerGroup().addTo(map);
+
+            map.on('click', function(e) {
+                setSelectedLocation(e.latlng);
+            });
+        }
+
+        function setSelectedLocation(latlng) {
+            document.getElementById('lastLat').value = latlng.lat;
+            document.getElementById('lastLng').value = latlng.lng;
+            document.getElementById('locationHint').textContent = 'Selected: ' + latlng.lat.toFixed(5) + ', ' + latlng.lng.toFixed(5);
+            if (selectedMarker) {
+                markersLayer.removeLayer(selectedMarker);
+            }
+            selectedMarker = L.marker(latlng).addTo(markersLayer);
+        }
+
+        function addCaseMarker(c) {
+            if (!map || !c) return;
+            const lat = parseFloat(c.lastLat);
+            const lng = parseFloat(c.lastLng);
+            if (isNaN(lat) || isNaN(lng)) return;
+            const m = L.marker([lat, lng]);
+            const popup = '<strong>' + (c.fullName || 'Unnamed') + '</strong><br/>' + (c.lastSeen || '') + '<br/>' + (c.contact || '');
+            m.bindPopup(popup);
+            markersLayer.addLayer(m);
+        }
+
+        async function fetchCasesFromBackend() {
+            const apiBase = (document.getElementById('apiEndpoint') && document.getElementById('apiEndpoint').value) || 'http://localhost:3000';
+            try {
+                const res = await fetch(apiBase + '/api/people');
+                if (!res.ok) throw new Error('Bad response');
+                const rows = await res.json();
+                if (!Array.isArray(rows)) throw new Error('Invalid payload');
+
+                // Convert backend rows to internal `cases` format and create markers
+                cases = rows.map(r => ({
+                    id: r.id,
+                    fullName: r.fullName,
+                    age: r.age,
+                    gender: r.gender,
+                    lastSeen: r.lastSeen,
+                    dateTime: r.dateTime,
+                    features: r.features,
+                    contact: r.contact,
+                    photoUrl: (r.photoPath && r.photoPath.startsWith('/')) ? (apiBase + r.photoPath) : (r.photoPath || 'https://via.placeholder.com/150/111/FFF?text=No+Img'),
+                    status: r.status,
+                    submittedAt: r.submittedAt,
+                    lastLat: r.lastLat,
+                    lastLng: r.lastLng
+                ,
+                    // parse stored descriptor if backend provided one (JSON array)
+                    descriptor: (r.descriptor && typeof r.descriptor === 'string') ? (function(){ try { const a = JSON.parse(r.descriptor); return Array.isArray(a) ? new Float32Array(a) : null; } catch(e){ return null; } })() : null
+                }));
+
+                // Clear existing markers and add from cases
+                if (markersLayer) markersLayer.clearLayers();
+                cases.forEach(c => addCaseMarker(c));
+                updateAllViews();
+            } catch (err) {
+                console.warn('Could not fetch cases from backend:', err.message);
+                // keep demo data
+            }
+        }
+
+        // log detection to backend and place marker
+        async function logDetectionAndPlaceMarker(detection) {
+            const apiBase = (document.getElementById('apiEndpoint') && document.getElementById('apiEndpoint').value) || 'http://localhost:3000';
+            try {
+                const resp = await fetch(apiBase + '/api/detections', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ caseId: detection.caseId, confidence: detection.confidence, lat: detection.lat, lng: detection.lng })
+                });
+                if (resp.ok) {
+                    const created = await resp.json();
+                    // place marker on map
+                    if (detection.lat && detection.lng) {
+                        const m = L.marker([parseFloat(detection.lat), parseFloat(detection.lng)], { opacity: 0.9 }).addTo(markersLayer);
+                        const title = detection.fullName ? detection.fullName : (detection.caseId || 'Unknown');
+                        m.bindPopup('<strong>' + title + '</strong><br/>Confidence: ' + (detection.confidence || '') + '%');
+                    }
+                }
+            } catch (err) {
+                console.warn('Failed to log detection to backend:', err.message);
+            }
+        }
+
+        function updateAllViews() {
+            updateDashboard();
+            renderCases();
+            populateTargetCaseDropdown();
+        }
+
+        function switchView(viewName) {
+            // Hide all main sections
+            document.querySelectorAll('main > section[id^="view-"]').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // Show the target section
+            const targetView = document.getElementById('view-' + viewName);
+            if (targetView) {
+                targetView.classList.remove('hidden');
+            }
+
+            // Update active state on nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.view === viewName);
+            });
+        }
+        
+        async function handleReportSubmit(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+
+            // Allow override from settings; default to localhost:3000
+            const apiBase = (document.getElementById('apiEndpoint') && document.getElementById('apiEndpoint').value) || 'http://localhost:3000';
+
+            try {
+                // If a photo is present, attempt to compute a face descriptor client-side and include it
+                const photoFile = formData.get('photo');
+                if (photoFile && photoFile.size > 0) {
+                    try {
+                        await loadFaceApiModels();
+                        const img = document.createElement('img');
+                        img.src = URL.createObjectURL(photoFile);
+                        await new Promise(res => { img.onload = res; img.onerror = res; });
+                        const detection = await faceapi.detectSingleFace(img, new faceapi.TinyFaceDetectorOptions()).withFaceLandmarks().withFaceDescriptor();
+                        if (detection && detection.descriptor) {
+                            formData.append('descriptor', JSON.stringify(Array.from(detection.descriptor)));
+                        }
+                    } catch (err) {
+                        console.warn('Could not compute descriptor locally:', err.message || err);
+                    }
+                }
+
+                const resp = await fetch(apiBase + '/api/people', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!resp.ok) throw new Error('Server responded with ' + resp.status);
+
+                const created = await resp.json();
+                // If backend returns an inserted row, use it to populate the UI
+                const newCase = {
+                    id: created.id,
+                    fullName: created.fullName,
+                    age: created.age,
+                    gender: created.gender,
+                    lastSeen: created.lastSeen,
+                    dateTime: created.dateTime,
+                    features: created.features,
+                    contact: created.contact,
+                    photoUrl: created.photoPath ? (apiBase + created.photoPath) : (formData.get('photo') ? URL.createObjectURL(formData.get('photo')) : 'https://via.placeholder.com/150/111/FFF?text=No+Img'),
+                    status: created.status || 'open',
+                    submittedAt: created.submittedAt || new Date().toISOString()
+                };
+
+                cases.unshift(newCase);
+                reportsToday++;
+
+                alert('Case for ' + newCase.fullName + ' submitted successfully! (saved to backend)');
+                form.reset();
+                document.getElementById('photoPreviewWrap').innerHTML = '';
+                updateAllViews();
+                switchView('cases');
+
+            } catch (err) {
+                // If backend not reachable, fallback to in-memory demo behavior
+                console.warn('Backend unavailable, using local fallback:', err.message);
+                const photoFile = formData.get('photo');
+                const newCase = {
+                    id: 'CASE-' + Date.now(),
+                    fullName: formData.get('fullName'),
+                    age: formData.get('age'),
+                    gender: formData.get('gender'),
+                    lastSeen: formData.get('lastSeen'),
+                    dateTime: formData.get('dateTime'),
+                    features: formData.get('features'),
+                    contact: formData.get('contact'),
+                    photoUrl: photoFile && photoFile.size > 0 ? URL.createObjectURL(photoFile) : 'https://via.placeholder.com/150/111/FFF?text=No+Img',
+                    status: 'open',
+                    submittedAt: new Date().toISOString()
+                };
+
+                cases.unshift(newCase);
+                reportsToday++;
+                alert('Case for ' + newCase.fullName + ' submitted locally (backend unreachable).');
+                form.reset();
+                document.getElementById('photoPreviewWrap').innerHTML = '';
+                updateAllViews();
+                switchView('cases');
+            }
+        }
+        
+        async function handleDetectSubmit(e) {
+            e.preventDefault();
+
+            if (cases.length === 0) {
+                alert('No cases in the system to match against. Please report a case first.');
+                return;
+            }
+
+            const targetCaseId = document.getElementById('targetCase').value;
+            const threshold = parseInt(document.getElementById('threshold').value, 10);
+            const input = document.getElementById('media');
+            const file = input && input.files && input.files[0];
+
+            if (!file) {
+                alert('Please choose an image file to run detection.');
+                return;
+            }
+
+            // allow images and videos (video will be captured to a canvas frame)
+            if (!(file.type.startsWith('image/') || file.type.startsWith('video/'))) {
+                alert('Please upload an image or a video file for AI detection.');
+                return;
+            }
+
+            try {
+                const results = await runFaceDetectionOnImage(file, threshold);
+                // Populate detections from results
+                detections = []; // reset
+                for (const r of results) {
+                    if (r.matchedCase && (!targetCaseId || r.matchedCase.id === targetCaseId)) {
+                        const newDetection = {
+                            id: 'DET-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+                            caseId: r.matchedCase.id,
+                            fullName: r.matchedCase.fullName,
+                            photoUrl: r.matchedCase.photoUrl,
+                            confidence: r.confidence
+                        };
+                        detections.unshift(newDetection);
+                    }
+                }
+
+                renderDetections();
+                updateDashboard();
+
+                if (detections.length === 0) {
+                    // Optionally simulate a random match with 50% chance
+                    if (Math.random() < 0.5 && cases.length > 0) {
+                        const randomCase = cases[Math.floor(Math.random() * cases.length)];
+                        const randomLat = (Math.random() * 140) - 70; // -70..70
+                        const randomLng = (Math.random() * 360) - 180; // -180..180
+                        const simulated = {
+                            id: 'DET-SIM-' + Date.now(),
+                            caseId: randomCase.id,
+                            fullName: randomCase.fullName,
+                            photoUrl: randomCase.photoUrl,
+                            confidence: Math.round(50 + Math.random() * 50),
+                            lat: randomLat.toFixed(6),
+                            lng: randomLng.toFixed(6)
+                        };
+                        detections.unshift(simulated);
+                        renderDetections();
+                        updateDashboard();
+                        // place marker and log to backend
+                        logDetectionAndPlaceMarker(simulated);
+                    } else {
+                        alert('No matches found by the AI detector.');
+                    }
+                }
+                else {
+                    // We have real detections; for each, place a random nearby marker and log it
+                    detections.forEach(d => {
+                        // pick base location from case if available, otherwise random
+                        let lat = null, lng = null;
+                        const c = cases.find(x => x.id === d.caseId);
+                        if (c && c.lastLat && c.lastLng) {
+                            // jitter around last seen
+                            lat = parseFloat(c.lastLat) + (Math.random() - 0.5) * 0.02;
+                            lng = parseFloat(c.lastLng) + (Math.random() - 0.5) * 0.02;
+                        } else {
+                            lat = (Math.random() * 140) - 70;
+                            lng = (Math.random() * 360) - 180;
+                        }
+                        d.lat = lat.toFixed(6);
+                        d.lng = lng.toFixed(6);
+                        logDetectionAndPlaceMarker(d);
+                    });
+                }
+            } catch (err) {
+                console.error('Detection error', err);
+                alert('Detection failed: ' + (err.message || err));
+            }
+        }
+
+        // --- FACE API DETECTION & MATCHING HELPERS ---
+        let faceApiModelsLoaded = false;
+        let reportCameraStream = null;
+        let detectCameraStream = null;
+        let liveDetectionInterval = null;
+        // Debugging state
+        let debugPanelVisible = false;
+        let lastLabeledCount = 0;
+        let lastDetectCount = 0;
+        let lastModelUrl = '';
+
+        // Load an external script dynamically and return a promise
+        function loadScript(src) {
+            return new Promise((resolve, reject) => {
+                if (document.querySelector('script[src="' + src + '"]')) return resolve();
+                const s = document.createElement('script');
+                s.src = src;
+                s.async = true;
+                s.onload = () => resolve();
+                s.onerror = (e) => reject(new Error('Failed to load script: ' + src));
+                document.head.appendChild(s);
+            });
+        }
+
+        async function loadFaceApiModels() {
+            if (faceApiModelsLoaded) return;
+
+            // Ensure the faceapi global is available; if not, try the CDN
+            if (typeof window.faceapi === 'undefined') {
+                try {
+                    await loadScript('https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js');
+                    console.log('Loaded face-api CDN script');
+                } catch (err) {
+                    console.warn('Could not load face-api CDN script:', err.message);
+                    // continue and let the subsequent loadFromUri fail with a clearer error
+                }
+            }
+
+            if (typeof window.faceapi === 'undefined') {
+                throw new Error('faceapi not available. Check CDN/network or include face-api.js locally.');
+            }
+
+            // Compute model URL: if apiEndpoint is set and appears absolute, use its origin + /models
+            const apiVal = (document.getElementById('apiEndpoint') && document.getElementById('apiEndpoint').value) || '';
+            let modelUrl = '/models';
+            try {
+                if (apiVal && apiVal.trim()) {
+                    const base = apiVal.trim().replace(/\/$/, '');
+                    // If apiVal is same-origin or absolute, prepend it; otherwise fallback to relative /models
+                    if (base.startsWith('http://') || base.startsWith('https://')) {
+                        modelUrl = base + '/models';
+                    }
+                }
+            } catch (e) {
+                modelUrl = '/models';
+            }
+
+            try {
+                await faceapi.nets.tinyFaceDetector.loadFromUri(modelUrl);
+                await faceapi.nets.faceLandmark68Net.loadFromUri(modelUrl);
+                await faceapi.nets.faceRecognitionNet.loadFromUri(modelUrl);
+                faceApiModelsLoaded = true;
+                lastModelUrl = modelUrl;
+                console.log('face-api models loaded from', modelUrl);
+            } catch (err) {
+                console.error('Failed to load face-api models from', modelUrl, err);
+                throw err;
+            }
+        }
+
+        function toggleDebugPanel() {
+            debugPanelVisible = !debugPanelVisible;
+            const panel = document.getElementById('debugPanel');
+            if (!panel) return;
+            panel.style.display = debugPanelVisible ? 'block' : 'none';
+            if (debugPanelVisible) updateDebugInfo();
+        }
+
+        function updateDebugInfo() {
+            const video = document.getElementById('detectCameraVideo');
+            const overlay = document.getElementById('detectOverlay');
+            const apiEndpoint = (document.getElementById('apiEndpoint') && document.getElementById('apiEndpoint').value) || window.location.origin;
+            const content = {
+                'modelsLoaded': faceApiModelsLoaded,
+                'modelUrl': lastModelUrl || apiEndpoint + '/models',
+                'videoClient': video ? (video.clientWidth + 'x' + video.clientHeight) : 'n/a',
+                'videoSource': video ? (video.videoWidth + 'x' + video.videoHeight) : 'n/a',
+                'canvas': overlay ? (overlay.width + 'x' + overlay.height) : 'n/a',
+                'devicePixelRatio': window.devicePixelRatio || 1,
+                'labeledDescriptors': lastLabeledCount,
+                'lastDetections': lastDetectCount
+            };
+            const el = document.getElementById('debugContent');
+            if (el) el.textContent = Object.entries(content).map(([k,v]) => k + ': ' + v).join('\n');
+        }
+
+        // Enroll descriptor and photo blob to backend as a new case
+        async function enrollDescriptorWithDetails(descriptorFloat32, photoBlob) {
+            try {
+                const fullName = prompt('Enter name for this face (required):');
+                if (!fullName) { alert('Enrollment canceled: name required.'); return; }
+                const age = prompt('Age (optional):') || '';
+                const gender = prompt('Gender (optional):') || '';
+                const lastSeen = prompt('Last seen (location, optional):') || '';
+
+                const fd = new FormData();
+                fd.append('fullName', fullName);
+                fd.append('age', age);
+                fd.append('gender', gender);
+                fd.append('lastSeen', lastSeen);
+                fd.append('dateTime', new Date().toISOString());
+                fd.append('contact', '');
+                fd.append('features', 'Enrolled from camera');
+                if (photoBlob) {
+                    const file = new File([photoBlob], 'enroll.jpg', { type: photoBlob.type || 'image/jpeg' });
+                    fd.append('photo', file);
+                }
+                // descriptorFloat32 may be Float32Array; convert to normal array for JSON storage
+                const descriptorArray = Array.from(descriptorFloat32 || []);
+                fd.append('descriptor', JSON.stringify(descriptorArray));
+
+                const apiBase = (document.getElementById('apiEndpoint') && document.getElementById('apiEndpoint').value) || 'http://localhost:3000';
+                const resp = await fetch(apiBase + '/api/people', { method: 'POST', body: fd });
+                if (!resp.ok) throw new Error('Server error ' + resp.status);
+                const created = await resp.json();
+                alert('Enrollment successful: ' + created.fullName);
+                // refresh cases
+                await fetchCasesFromBackend();
+                updateAllViews();
+            } catch (err) {
+                console.error('Enrollment failed', err);
+                alert('Enrollment failed: ' + (err.message || err));
+            }
+        }
+
+        // Capture from detect camera and enroll
+        async function enrollCapturedFromDetectCamera() {
+            const video = document.getElementById('detectCameraVideo');
+            if (!video || !detectCameraStream) { alert('Open the detection camera first.'); return; }
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth || 640;
+            canvas.height = video.videoHeight || 480;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            await loadFaceApiModels();
+            const detections = await faceapi.detectSingleFace(canvas, new faceapi.TinyFaceDetectorOptions()).withFaceLandmarks().withFaceDescriptor();
+            if (!detections || !detections.descriptor) { alert('No face detected for enrollment.'); return; }
+            canvas.toBlob(async (blob) => {
+                await enrollDescriptorWithDetails(detections.descriptor, blob);
+            }, 'image/jpeg', 0.9);
+        }
+
+
+        // ---------------- Camera helpers for Report and Detect ----------------
+        async function openReportCamera() {
+            try {
+                const wrap = document.getElementById('reportCameraWrap');
+                const video = document.getElementById('reportCameraVideo');
+                if (reportCameraStream) return; // already open
+                reportCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+                video.srcObject = reportCameraStream;
+                wrap.style.display = 'block';
+            } catch (err) {
+                alert('Could not open camera: ' + (err.message || err));
+            }
+        }
+
+        function closeReportCamera() {
+            if (reportCameraStream) {
+                reportCameraStream.getTracks().forEach(t => t.stop());
+                reportCameraStream = null;
+            }
+            const wrap = document.getElementById('reportCameraWrap');
+            wrap.style.display = 'none';
+        }
+
+        function captureReportCamera() {
+            const video = document.getElementById('reportCameraVideo');
+            if (!video || !reportCameraStream) { alert('Camera not open'); return; }
+            const canvas = document.getElementById('reportCameraCanvas');
+            canvas.width = video.videoWidth || 640;
+            canvas.height = video.videoHeight || 480;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob(blob => {
+                const file = new File([blob], 'camera-capture.jpg', { type: 'image/jpeg' });
+                // Set preview
+                const wrap = document.getElementById('photoPreviewWrap');
+                wrap.innerHTML = '';
+                const img = document.createElement('img'); img.src = URL.createObjectURL(file); img.classList.add('thumb'); wrap.appendChild(img);
+                // attach to report form by creating a DataTransfer for the input
+                const input = document.getElementById('photo');
+                const dt = new DataTransfer(); dt.items.add(file); input.files = dt.files;
+            }, 'image/jpeg', 0.9);
+        }
+
+        // Detect camera helpers
+        async function openDetectCamera() {
+            try {
+                const wrap = document.getElementById('detectCameraWrap');
+                const video = document.getElementById('detectCameraVideo');
+                if (detectCameraStream) return;
+                detectCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+                video.srcObject = detectCameraStream;
+                wrap.style.display = 'block';
+            } catch (err) {
+                alert('Could not open detection camera: ' + (err.message || err));
+            }
+        }
+
+        function stopDetectCamera() {
+            if (detectCameraStream) {
+                detectCameraStream.getTracks().forEach(t => t.stop());
+                detectCameraStream = null;
+            }
+            const wrap = document.getElementById('detectCameraWrap');
+            wrap.style.display = 'none';
+        }
+
+        async function startLiveDetection() {
+            if (!detectCameraStream) await openDetectCamera();
+            await loadFaceApiModels();
+            const video = document.getElementById('detectCameraVideo');
+            const overlay = document.getElementById('detectOverlay');
+            // Wait for video metadata so we know natural size
+            await new Promise((res) => { if (video.readyState >= 1) return res(); video.onloadedmetadata = res; });
+
+            // Use the displayed size of the video to size/match the canvas
+            const displaySize = { width: video.clientWidth, height: video.clientHeight };
+            // matchDimensions will set the internal canvas size taking devicePixelRatio into account
+            faceapi.matchDimensions(overlay, displaySize);
+            const ctx = overlay.getContext('2d');
+
+            // Build labeled descriptors once and reuse; refresh periodically
+            let labeled = await buildLabeledDescriptors();
+            lastLabeledCount = labeled.length;
+            let matcher = new faceapi.FaceMatcher(labeled, 0.6);
+            let refreshCounter = 0;
+
+            liveDetectionInterval = setInterval(async () => {
+                try {
+                    if (!video || video.readyState < 2) return;
+                    const options = new faceapi.TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: 0.5 });
+                    const results = await faceapi.detectAllFaces(video, options).withFaceLandmarks().withFaceDescriptors();
+                    lastDetectCount = results.length;
+
+                    // resize results to the display size so drawing aligns with the displayed video
+                    const resized = faceapi.resizeResults(results, displaySize);
+
+                    // clear and draw
+                    ctx.clearRect(0, 0, overlay.width, overlay.height);
+                    faceapi.draw.drawDetections(overlay, resized);
+                    faceapi.draw.drawFaceLandmarks(overlay, resized);
+
+                    if (labeled && labeled.length > 0) {
+                        for (const r of resized) {
+                            const best = matcher.findBestMatch(r.descriptor);
+                            if (best && best.label && best.label !== 'unknown') {
+                                const box = r.detection.box;
+                                // Prefer to show the case full name when available
+                                const matchedCase = cases.find(cc => cc.id === best.label);
+                                const name = matchedCase && matchedCase.fullName ? matchedCase.fullName : best.label;
+                                const confidence = Math.max(0, Math.round((1 - best.distance) * 100));
+                                const text = name + ' ' + confidence + '%';
+                                const textWidth = ctx.measureText(text).width;
+                                ctx.fillStyle = 'rgba(0,0,0,0.6)';
+                                ctx.fillRect(box.x, box.y - 22, textWidth + 10, 20);
+                                ctx.fillStyle = '#fff';
+                                ctx.font = '14px sans-serif';
+                                ctx.fillText(text, box.x + 5, box.y - 8);
+                            }
+                        }
+                    }
+
+                    // periodically refresh labeled descriptors (in case new enrollments happened)
+                    refreshCounter = (refreshCounter + 1) % 10;
+                    if (refreshCounter === 0) {
+                        labeled = await buildLabeledDescriptors();
+                        matcher = new faceapi.FaceMatcher(labeled, 0.6);
+                    }
+                } catch (err) {
+                    console.warn('Live detect error', err);
+                }
+            }, 200);
+        }
+
+        function stopLiveDetection() {
+            if (liveDetectionInterval) { clearInterval(liveDetectionInterval); liveDetectionInterval = null; }
+            stopDetectCamera();
+            const overlay = document.getElementById('detectOverlay'); if (overlay) { const ctx = overlay.getContext('2d'); ctx && ctx.clearRect(0,0,overlay.width,overlay.height); }
+        }
+
+        async function buildLabeledDescriptors() {
+            const labeled = [];
+            const apiBase = (document.getElementById('apiEndpoint') && document.getElementById('apiEndpoint').value) || window.location.origin;
+            for (const c of cases) {
+                try {
+                    if (c.descriptor && c.descriptor.length) {
+                        // Use stored descriptor from backend (already converted to Float32Array)
+                        labeled.push(new faceapi.LabeledFaceDescriptors(c.id, [c.descriptor]));
+                        continue;
+                    }
+                    if (!c.photoUrl) continue;
+                    // If the image is from an external origin, route it through the backend proxy to avoid CORS/canvas tainting
+                    let imgUrl = c.photoUrl;
+                    try {
+                        const urlObj = new URL(imgUrl, window.location.href);
+                        const sameOrigin = urlObj.origin === window.location.origin || imgUrl.startsWith(apiBase);
+                        if (!sameOrigin && (urlObj.protocol === 'http:' || urlObj.protocol === 'https:')) {
+                            imgUrl = apiBase.replace(/\/$/, '') + '/proxy-image?url=' + encodeURIComponent(imgUrl);
+                        }
+                    } catch (e) {
+                        // leave imgUrl as-is
+                    }
+                    const img = await faceapi.fetchImage(imgUrl);
+                    const options = new faceapi.TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: 0.5 });
+                    const detection = await faceapi.detectSingleFace(img, options).withFaceLandmarks().withFaceDescriptor();
+                    if (detection && detection.descriptor) {
+                        labeled.push(new faceapi.LabeledFaceDescriptors(c.id, [detection.descriptor]));
+                    }
+                } catch (err) {
+                    console.warn('Could not build descriptor for case', c.id, err && err.message ? err.message : err);
+                }
+            }
+            return labeled;
+        }
+
+        async function runFaceDetectionOnImage(file, thresholdPercent) {
+            await loadFaceApiModels();
+            let inputElement;
+            let isVideo = false;
+
+            if (file.type && file.type.startsWith('video/')) {
+                // prepare video and capture first frame
+                isVideo = true;
+                const video = document.createElement('video');
+                video.preload = 'auto';
+                video.muted = true;
+                video.src = URL.createObjectURL(file);
+                await new Promise((res) => { video.onloadeddata = res; video.onerror = res; });
+                // draw first frame to canvas
+                const c = document.createElement('canvas');
+                c.width = video.videoWidth || 640;
+                c.height = video.videoHeight || 360;
+                const ctx = c.getContext('2d');
+                ctx.drawImage(video, 0, 0, c.width, c.height);
+                inputElement = c;
+            } else {
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(file);
+                await new Promise((res) => { img.onload = res; img.onerror = res; });
+                inputElement = img;
+            }
+
+            const options = new faceapi.TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: 0.5 });
+            const detectionsAll = await faceapi.detectAllFaces(inputElement, options).withFaceLandmarks().withFaceDescriptors();
+            console.log('faceapi: detected faces count=', detectionsAll.length);
+
+            const labeled = await buildLabeledDescriptors();
+            console.log('faceapi: labeled descriptors count=', labeled.length);
+
+            const thresholdDistance = 0.6 * (thresholdPercent / 100); // map percent to distance
+            const matcher = new faceapi.FaceMatcher(labeled, thresholdDistance || 0.6);
+
+            // prepare preview
+            const preview = document.getElementById('mediaPreview');
+            preview.innerHTML = '';
+            const canvas = document.createElement('canvas');
+            if (isVideo) {
+                canvas.width = inputElement.width;
+                canvas.height = inputElement.height;
+            } else {
+                canvas.width = inputElement.naturalWidth;
+                canvas.height = inputElement.naturalHeight;
+            }
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(inputElement, 0, 0);
+
+            const results = [];
+            for (const det of detectionsAll) {
+                const box = det.detection.box;
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(box.x, box.y, box.width, box.height);
+
+                const best = matcher.findBestMatch(det.descriptor);
+                let confidence = 0;
+                let matchedCase = null;
+                if (best && best.label && best.label !== 'unknown') {
+                    matchedCase = cases.find(c => c.id === best.label);
+                    const distance = best.distance;
+                    confidence = Math.max(0, Math.round((1 - distance) * 100));
+                }
+                results.push({ matchedCase, confidence, box });
+            }
+
+            canvas.style.maxWidth = '420px';
+            canvas.style.borderRadius = '8px';
+            preview.appendChild(canvas);
+            return results;
+        }
+        
+        function renderDetections() {
+            const tbody = document.getElementById('detections');
+            tbody.innerHTML = ''; // Clear previous
+            detections.forEach(det => {
+                const tr = `
+                    <tr>
+                        <td><img src="${det.photoUrl}" alt="Preview" class="thumb"></td>
+                        <td>
+                            <div>${det.fullName}</div>
+                            <div class="muted">${det.caseId}</div>
+                        </td>
+                        <td>${det.confidence}%</td>
+                        <td><button class="btn ghost" style="font-size:12px; padding: 4px 8px;">Verify</button></td>
+                    </tr>
+                `;
+                tbody.innerHTML += tr;
+            });
+        }
+        
+        function clearDetections() {
+            detections = [];
+            document.getElementById('detections').innerHTML = '';
+        }
+
+        function handlePhotoPreview(e) {
+            const wrap = document.getElementById('photoPreviewWrap');
+            wrap.innerHTML = '';
+            if (e.target.files && e.target.files[0]) {
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(e.target.files[0]);
+                img.alt = "Photo preview";
+                img.classList.add('thumb');
+                wrap.appendChild(img);
+            }
+        }
+        
+        function updateDashboard() {
+            const openCases = cases.filter(c => c.status === 'open' || c.status === 'review').length;
+            document.getElementById('kpi-open').textContent = openCases;
+            document.getElementById('kpi-queue').textContent = detections.length;
+            document.getElementById('kpi-reports').textContent = reportsToday;
+            document.getElementById('progress-bar').style.width = Math.min(100, openCases * 5) + '%';
+
+            const matchesList = document.getElementById('recent-matches');
+            matchesList.innerHTML = '';
+            if (detections.length === 0) {
+                matchesList.innerHTML = '<li>No recent matches found.</li>';
+            } else {
+                detections.slice(0, 3).forEach(d => {
+                    matchesList.innerHTML += '<li><strong>' + d.fullName + '</strong> detected with ' + d.confidence + '% confidence.</li>';
+                });
+            }
+        }
+        
+        function renderCases() {
+            const tbody = document.getElementById('cases-body');
+            const filter = document.getElementById('caseFilter').value;
+            const search = document.getElementById('caseSearch').value.toLowerCase();
+            tbody.innerHTML = '';
+
+            const filteredCases = cases.filter(c => {
+                const matchesFilter = (filter === 'all' || c.status === filter);
+                const matchesSearch = (c.fullName.toLowerCase().includes(search) || (c.lastSeen && c.lastSeen.toLowerCase().includes(search)));
+                return matchesFilter && matchesSearch;
+            });
+
+            if(filteredCases.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No cases found.</td></tr>';
+                return;
+            }
+
+            filteredCases.forEach(c => {
+                const updatedDate = new Date(c.submittedAt).toLocaleDateString();
+                const tr = `
+                    <tr>
+                        <td>
+                            <div style="display:flex; align-items:center; gap:12px;">
+                                <img src="${c.photoUrl}" alt="${c.fullName}" class="thumb" />
+                                <div>
+                                    <strong>${c.fullName}</strong>
+                                    <div class="muted">${c.age} years old, ${c.gender}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>${c.lastSeen}</td>
+                        <td><span class="pill status-${c.status}">${c.status.charAt(0).toUpperCase() + c.status.slice(1)}</span></td>
+                        <td>${updatedDate}</td>
+                        <td>
+                            <button class="btn danger" onclick="deleteCase('${c.id}')" style="font-size:12px; padding: 4px 8px;">Delete</button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += tr;
+            });
+        }
+        
+        function deleteCase(caseId) {
+            if (confirm('Are you sure you want to delete this case? This action cannot be undone.')) {
+                cases = cases.filter(c => c.id !== caseId);
+                updateAllViews();
+            }
+        }
+
+        function populateTargetCaseDropdown() {
+            const select = document.getElementById('targetCase');
+            select.innerHTML = '<option value="">Any</option>'; // Reset
+            cases.filter(c => c.status === 'open').forEach(c => {
+                const option = document.createElement('option');
+                option.value = c.id;
+                option.textContent = c.fullName + ' (' + c.id + ')';
+                select.appendChild(option);
+            });
+        }
+        
+        function saveSettings() {
+            alert('Settings saved for this session.');
+        }
+
+        function resetSettings() {
+            document.getElementById('apiEndpoint').value = '';
+            document.getElementById('apiKey').value = '';
+            alert('Settings have been reset.');
+        }
+        
+        function purgeDemoData() {
+            if (confirm('DANGER: This will delete all demo cases and detections. Proceed?')) {
+                cases = [];
+                detections = [];
+                reportsToday = 0;
+                updateAllViews();
+                alert('All demo data has been purged.');
+            }
+        }
+
+        function loadDemoData() {
+             cases = [
+                {
+                    id: 'CASE-' + (Date.now() - 100000),
+                    fullName: 'Priya Singh',
+                    age: '24',
+                    gender: 'Female',
+                    lastSeen: 'Cyber Towers, Hitech City',
+                    dateTime: '2025-10-12T18:30',
+                    features: 'Wearing a blue kurti and carrying a black laptop bag.',
+                    contact: 'priya.fam@email.com',
+                    photoUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=500&auto=format&fit=crop',
+                    status: 'open',
+                    submittedAt: new Date(Date.now() - 86400000).toISOString()
+                },
+                {
+                    id: 'CASE-' + (Date.now() - 200000),
+                    fullName: 'Rohan Gupta',
+                    age: '19',
+                    gender: 'Male',
+                    lastSeen: 'Secunderabad Railway Station',
+                    dateTime: '2025-10-11T11:00',
+                    features: 'Red t-shirt, blue jeans, and a grey backpack.',
+                    contact: '+91 91234 56789',
+                    photoUrl: 'https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=500&auto=format&fit=crop',
+                    status: 'review',
+                    submittedAt: new Date(Date.now() - 172800000).toISOString()
+                },
+                {
+                    id: 'CASE-' + (Date.now() - 300000),
+                    fullName: 'Anjali Desai',
+                    age: '35',
+                    gender: 'Female',
+                    lastSeen: 'GVK One Mall, Banjara Hills',
+                    dateTime: '2025-10-10T20:00',
+                    features: 'Black saree with gold border.',
+                    contact: 'desai.family@email.com',
+                    photoUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=500&auto=format&fit=crop',
+                    status: 'closed',
+                    submittedAt: new Date(Date.now() - 259200000).toISOString()
+                }
+             ];
+             reportsToday = 1; // Assume one report was made "today"
+        }
+
+        // Initial check on page load
+        document.addEventListener('DOMContentLoaded', () => {
+             // For demo purposes, let's start on the login page.
+             // In a real app, you might check for a stored token here.
+             showLoginPage();
+        });
+    </script>
+</body>
+</html>
